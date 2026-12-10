@@ -33,5 +33,15 @@ export const GAMES = [
   },
 ]
 
+// Otros productos del estudio (no tienen estadísticas en este sitio)
+export const GYM_SOCIAL = {
+  name: 'Gym Social',
+  url: 'https://gymsocial.com.ar/',
+  tagline: 'Tu gymbro digital: rutinas, pesos y progreso, todo en un mismo lugar.',
+}
+
+// Dónde te escriben los clientes. Cambialo por tu mail o WhatsApp cuando quieras.
+export const CONTACT_URL = 'https://github.com/PatricioGallo'
+
 export const GAME_BY_ID = Object.fromEntries(GAMES.map((g) => [g.id, g]))
 export const GAME_IDS = GAMES.map((g) => g.id)

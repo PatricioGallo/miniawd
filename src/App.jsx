@@ -77,6 +77,15 @@ export default function App() {
 
   return (
     <div className="app">
+      <div className="bg-fx" aria-hidden="true">
+        <span className="bg-orb o1" />
+        <span className="bg-orb o2" />
+        <span className="bg-orb o3" />
+        <span className="bg-stars" />
+        <span className="bg-floor" />
+        <span className="bg-scan" />
+        <span className="bg-sweep" />
+      </div>
       {api.MOCK && <div className="mock-banner">Modo de prueba: los datos son inventados.</div>}
       <Header route={route} user={user} stats={stats} isAdmin={isAdmin} />
       <main>{page}</main>

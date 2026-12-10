@@ -1,8 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#191919"/>
-  <g fill="#efefef" transform="translate(6 5) scale(0.82)">
-    <path d="M20.5 9.5 L22 2.5 L28.2 8.4 C30.7 7.9 33.3 7.9 35.8 8.4 L42 2.5 L43.5 9.5 C46.3 12.2 47.6 15.6 47.2 19.3 C46.5 25.6 40 29.8 32 29.8 C24 29.8 17.5 25.6 16.8 19.3 C16.4 15.6 17.7 12.2 20.5 9.5 Z"/>
-    <path d="M23.5 27 C17.5 33.5 14.5 42.5 15.6 50.5 C16.2 55 18.6 58.6 22.5 60.2 L41.5 60.2 C45.4 58.6 47.8 55 48.4 50.5 C49.5 42.5 46.5 33.5 40.5 27 C37.8 28.6 34.9 29.4 32 29.4 C29.1 29.4 26.2 28.6 23.5 27 Z"/>
-    <path d="M44 58.5 C52 60 58.5 55.5 58.5 48.5 C58.5 43 54.5 40.5 51.5 42.5" fill="none" stroke="#efefef" stroke-width="4.2" stroke-linecap="round"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#1a1f55"/><stop offset="0.55" stop-color="#0a0d22"/><stop offset="1" stop-color="#04060d"/></radialGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3ef2ff"/><stop offset="0.5" stop-color="#8b5cff"/><stop offset="1" stop-color="#ff3ecf"/></linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6" result="b"/><feFlood flood-color="#3ef2ff" flood-opacity="0.9"/><feComposite in2="b" operator="in" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <circle cx="32" cy="32" r="23.0" fill="none" stroke="url(#ring)" stroke-width="1.1" opacity="0.85"/>
+  <g fill="#eafcff" filter="url(#glow)" transform="translate(32 32) scale(0.62) translate(-35 -31.5)"><path d="M20.5 9.5 L22 2.5 L28.2 8.4 C30.7 7.9 33.3 7.9 35.8 8.4 L42 2.5 L43.5 9.5 C46.3 12.2 47.6 15.6 47.2 19.3 C46.5 25.6 40 29.8 32 29.8 C24 29.8 17.5 25.6 16.8 19.3 C16.4 15.6 17.7 12.2 20.5 9.5 Z"/><path d="M23.5 27 C17.5 33.5 14.5 42.5 15.6 50.5 C16.2 55 18.6 58.6 22.5 60.2 L41.5 60.2 C45.4 58.6 47.8 55 48.4 50.5 C49.5 42.5 46.5 33.5 40.5 27 C37.8 28.6 34.9 29.4 32 29.4 C29.1 29.4 26.2 28.6 23.5 27 Z"/><path d="M44 58.5 C52 60 58.5 55.5 58.5 48.5 C58.5 43 54.5 40.5 51.5 42.5" fill="none" stroke="#eafcff" stroke-width="4.2" stroke-linecap="round"/></g>
 </svg>

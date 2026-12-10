@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "Minia Web Designs",
+  "short_name": "Minia",
+  "description": "Estudio de desarrollo web especializado en juegos. Tus estadísticas de Sudokazo, El Trucazo y Chinchón en un solo lugar.",
+  "lang": "es-AR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "orientation": "any",
+  "background_color": "#04060d",
+  "theme_color": "#04060d",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Mis estadísticas", "short_name": "Estadísticas", "url": "./#/estadisticas", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Jugar Sudokazo", "url": "https://elsudokazo.com/" },
+    { "name": "Jugar El Trucazo", "url": "https://eltrucazo.com/" }
+  ]
+}

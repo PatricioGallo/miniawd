@@ -3,9 +3,12 @@ import * as api from '@api'
 import Logo from './Logo.jsx'
 import Avatar from './Avatar.jsx'
 import { go } from '../router.js'
+import { scrollToSection } from '../fx.jsx'
+import { useInstall } from '../install.js'
 
 export default function Header({ route, user, stats, isAdmin }) {
   const [open, setOpen] = useState(false)
+  const { available, install, hint, closeHint } = useInstall()
   const menuRef = useRef(null)
   useEffect(() => {
     if (!open) return
@@ -29,11 +32,22 @@ export default function Header({ route, user, stats, isAdmin }) {
           <Logo />
         </a>
         <nav className="nav">
-          {link('', 'Juegos')}
+          {link('', 'Inicio')}
+          <button className="nav-link" onClick={() => scrollToSection('juegos')}>Juegos</button>
+          <button className="nav-link" onClick={() => scrollToSection('estudio')}>Estudio</button>
+          <button className="nav-link" onClick={() => scrollToSection('gym')}>Gym Social</button>
           {user && link('estadisticas', 'Mis estadísticas')}
           {isAdmin && link('admin', 'Administración')}
         </nav>
         <div className="header-user">
+          {available && (
+            <button className="btn small install-btn" onClick={install} title="Instalar como app">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+              </svg>
+              <span>Instalar app</span>
+            </button>
+          )}
           {user ? (
             <div className="user-menu" ref={menuRef}>
               <button className="user-btn" onClick={() => setOpen((v) => !v)} aria-expanded={open}>
@@ -57,6 +71,15 @@ export default function Header({ route, user, stats, isAdmin }) {
           )}
         </div>
       </div>
+      {hint && (
+        <div className="card install-hint" role="dialog" aria-label="Cómo instalar en iPhone">
+          <p>
+            En Safari tocá <strong>Compartir</strong> (el cuadrado con la flecha) y después <strong>Agregar a inicio</strong>. La
+            página queda como una app más en tu iPhone.
+          </p>
+          <button className="btn-ghost small" onClick={closeHint} aria-label="Cerrar">✕</button>
+        </div>
+      )}
     </header>
   )
 }
