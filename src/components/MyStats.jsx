@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { GAMES, GAME_BY_ID } from '../games.js'
+import { GAMES, GAME_BY_ID, AppIcon } from '../games.jsx'
 import { SUDOKU_LEVEL_LABEL, sudokuSummary, trucoLevel, TRUCO_MAX_LEVEL } from '../levels.js'
 import { addDays, clock, dateLong, dayShort, hours, num, pct, todayAR } from '../format.js'
 import { CalendarHeatmap, ChartCard, Columns, Empty, HBars, LineChart, Meter, SegBar, StatTile, WeekHourHeatmap } from '../charts/Charts.jsx'
@@ -101,7 +101,7 @@ export default function MyStats({ stats, error, reload }) {
             {/* ---------- Sudokazo ---------- */}
             <article className="card game-stat" style={{ '--game': GAME_BY_ID.sudoku.color }}>
               <header className="game-stat-head">
-                <h2>Sudokazo</h2>
+                <h2 className="with-icon"><AppIcon src={GAME_BY_ID.sudoku.logo} name="" size={30} />Sudokazo</h2>
                 <a className="link small" href={GAME_BY_ID.sudoku.url} target="_blank" rel="noopener">Jugar →</a>
               </header>
               {s.wins ? (
@@ -140,7 +140,7 @@ export default function MyStats({ stats, error, reload }) {
             {/* ---------- El Trucazo ---------- */}
             <article className="card game-stat" style={{ '--game': GAME_BY_ID.truco.color }}>
               <header className="game-stat-head">
-                <h2>El Trucazo</h2>
+                <h2 className="with-icon"><AppIcon src={GAME_BY_ID.truco.logo} name="" size={30} />El Trucazo</h2>
                 <a className="link small" href={GAME_BY_ID.truco.url} target="_blank" rel="noopener">Jugar →</a>
               </header>
               {truco?.rating || per.truco?.seconds ? (
@@ -168,7 +168,7 @@ export default function MyStats({ stats, error, reload }) {
             {/* ---------- Chinchón ---------- */}
             <article className="card game-stat" style={{ '--game': GAME_BY_ID.chinchon.color }}>
               <header className="game-stat-head">
-                <h2>Chinchón</h2>
+                <h2 className="with-icon"><AppIcon src={GAME_BY_ID.chinchon.logo} name="" size={30} />Chinchón</h2>
                 <a className="link small" href={GAME_BY_ID.chinchon.url} target="_blank" rel="noopener">Jugar →</a>
               </header>
               {chinchon?.played ? (

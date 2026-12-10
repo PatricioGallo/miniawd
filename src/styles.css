@@ -260,26 +260,39 @@ main { flex: 1; }
 
 /* Gym Social */
 .gym-card { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; padding: 56px; overflow: hidden; background: linear-gradient(160deg, #1c1c1e, #0d0d0e); }
-.gym .kicker { color: #30d158; }
-.gym .accent { color: #30d158; }
+.gym { --gym: #ff6a45; }
+.gym .kicker { color: var(--gym); }
+.gym .accent { background: linear-gradient(135deg, #ff544b, #ff8a3d); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.gym-brand { display: flex; align-items: center; gap: 14px; }
 .gym-list { list-style: none; margin: 18px 0 28px; padding: 0; display: grid; gap: 12px; }
 .gym-list li { display: flex; gap: 12px; align-items: baseline; color: var(--text-2); }
-.gym-list li::before { content: '✓'; flex: none; color: #30d158; font-weight: 700; }
+.gym-list li::before { content: '✓'; flex: none; color: var(--gym); font-weight: 700; }
 .gym-list strong { color: var(--text); font-weight: 600; }
-.gym .btn.primary { background: #30d158; color: #0b0b0b; }
-.gym .btn.primary:hover { background: #3ee066; }
+.gym .btn.primary { background: linear-gradient(135deg, #ff544b, #ff8a3d); color: #fff; }
+.gym .btn.primary:hover { filter: brightness(1.08); }
 .phone { position: relative; width: min(270px, 80%); margin: 0 auto; aspect-ratio: 9 / 18.5; border-radius: 42px; padding: 11px; background: linear-gradient(160deg, #4a4a4e, #1c1c1e 40%, #3a3a3c); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 40px 80px rgba(0, 0, 0, 0.6); }
 .phone-screen { height: 100%; border-radius: 32px; background: #0a0c0f; overflow: hidden; padding: 34px 16px 16px; display: flex; flex-direction: column; gap: 10px; position: relative; }
 .phone-screen::before { content: ''; position: absolute; top: 10px; left: 50%; width: 76px; height: 20px; margin-left: -38px; border-radius: 99px; background: #000; }
-.ph-title { font-size: 0.72rem; font-weight: 600; color: #30d158; }
+.ph-title { font-size: 0.72rem; font-weight: 600; color: var(--gym); }
+.ph-logo { height: 26px; width: auto; align-self: center; filter: invert(1); margin-bottom: 4px; }
 .ph-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
 .ph-week span { aspect-ratio: 1; border-radius: 7px; background: #1c1c1e; font-size: 0.55rem; display: grid; place-items: center; color: var(--text-2); }
-.ph-week span.on { background: #30d158; color: #0a0c0f; font-weight: 700; }
+.ph-week span.on { background: var(--gym); color: #0a0c0f; font-weight: 700; }
 .ph-ex { background: #1c1c1e; border-radius: 12px; padding: 10px 12px; display: flex; justify-content: space-between; font-size: 0.72rem; }
-.ph-ex b { color: #30d158; }
+.ph-ex b { color: var(--gym); }
 .ph-chart { margin-top: auto; height: 80px; border-radius: 12px; background: #1c1c1e; position: relative; overflow: hidden; }
 .ph-chart svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.ph-chart path { fill: none; stroke: #30d158; stroke-width: 2.5; }
+.ph-chart path { fill: none; stroke: var(--gym); stroke-width: 2.5; }
+
+/* íconos reales de cada app */
+.app-icon { display: inline-block; flex: none; border-radius: 22.5%; object-fit: cover; vertical-align: middle; }
+.app-icon.xl { width: min(200px, 46%); height: auto; aspect-ratio: 1; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.18), 0 8px 18px rgba(0, 0, 0, 0.1); position: relative; transition: transform 0.8s var(--ease); }
+.show-row:hover .app-icon.xl { transform: scale(1.05) translateY(-4px); }
+h2.with-icon { display: inline-flex; align-items: center; gap: 10px; }
+.tab .app-icon { border-radius: 6px; }
+.login-apps { display: flex; gap: 8px; margin-top: 4px; }
+.footer-links a { display: inline-flex; align-items: center; gap: 7px; }
+.footer-links .app-icon { border-radius: 5px; }
 
 /* proceso */
 .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 54px; }

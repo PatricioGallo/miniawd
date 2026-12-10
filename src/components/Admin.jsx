@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import * as api from '@api'
-import { GAMES, GAME_BY_ID } from '../games.js'
+import { GAMES, GAME_BY_ID, AppIcon } from '../games.jsx'
 import { SUDOKU_LEVELS, SUDOKU_LEVEL_LABEL, TRUCO_CARDS, trucoLevel } from '../levels.js'
 import { ago, clock, compact, dateLong, dayShort, hours, num, pct } from '../format.js'
 import {
@@ -71,7 +71,7 @@ export default function Admin() {
       <nav className="tabs" role="tablist">
         {TABS.map((t) => (
           <button key={t.id} role="tab" aria-selected={tab === t.id} className={`tab ${tab === t.id ? 'on' : ''}`} onClick={() => setTab(t.id)}>
-            {GAME_BY_ID[t.id] && <span className="key" style={{ background: GAME_BY_ID[t.id].color }} />}
+            {GAME_BY_ID[t.id] && <AppIcon src={GAME_BY_ID[t.id].logo} name="" size={20} />}
             {t.label}
           </button>
         ))}

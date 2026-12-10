@@ -1,35 +1,10 @@
 import { useRef } from 'react'
-import { GAMES, GYM_SOCIAL, CONTACT_URL } from '../games.js'
+import { GAMES, GYM_SOCIAL, CONTACT_URL, AppIcon } from '../games.jsx'
 import { CatMark } from './Logo.jsx'
 import { hours, num } from '../format.js'
 import { go } from '../router.js'
 import { CountUp, scrollToSection, useReveal, useScrollProgress } from '../fx.jsx'
 import { useInstall } from '../install.js'
-
-/** Dibujo de cada juego (vectorial, toma el color del juego). */
-function GameArt({ id }) {
-  if (id === 'sudoku')
-    return (
-      <svg viewBox="0 0 90 90" className="game-art" aria-hidden="true">
-        {[0, 1, 2].map((r) => [0, 1, 2].map((c) => <rect key={`${r}${c}`} x={4 + c * 28} y={4 + r * 28} width="26" height="26" rx="5" className="art-cell" />))}
-        <text x="17" y="24" className="art-num">5</text>
-        <text x="73" y="52" className="art-num">3</text>
-        <text x="45" y="80" className="art-num">9</text>
-        <text x="17" y="80" className="art-num">1</text>
-      </svg>
-    )
-  const cards = id === 'truco' ? ['1', '7', '3'] : ['5', '6', '7']
-  return (
-    <svg viewBox="0 0 90 90" className="game-art" aria-hidden="true">
-      {cards.map((c, i) => (
-        <g key={i} transform={`rotate(${(i - 1) * 14} 45 80)`}>
-          <rect x="29" y="14" width="32" height="48" rx="5" className="art-card" />
-          <text x="45" y="44" className="art-num" textAnchor="middle">{c}</text>
-        </g>
-      ))}
-    </svg>
-  )
-}
 
 const Icon = {
   multi: <path d="M7 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm10 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM2 19c0-3 2.5-5 5-5s5 2 5 5m0 0c0-3 2.5-5 5-5s5 2 5 5" />,
@@ -248,7 +223,7 @@ export default function Home({ user, stats }) {
             {GAMES.map((g) => (
               <article key={g.id} className="card show-row reveal" style={{ '--game': g.color }}>
                 <div className="show-art">
-                  <GameArt id={g.id} />
+                  <AppIcon src={g.logo} name={g.name} size={200} className="xl" />
                 </div>
                 <div className="show-body">
                   <span className="eyebrow-game">{g.short}</span>
@@ -281,7 +256,10 @@ export default function Home({ user, stats }) {
       <section className="l-section gym" id="gym">
         <div className="card gym-card reveal">
           <div>
-            <span className="kicker">Más allá de los juegos</span>
+            <div className="gym-brand">
+              <AppIcon src={GYM_SOCIAL.logo} name={GYM_SOCIAL.name} size={64} />
+              <span className="kicker">Más allá de los juegos</span>
+            </div>
             <h2 className="l-title">
               {GYM_SOCIAL.name}.
               <br />
@@ -301,6 +279,7 @@ export default function Home({ user, stats }) {
           </div>
           <div className="phone" aria-hidden="true">
             <div className="phone-screen">
+              <img className="ph-logo" src={GYM_SOCIAL.wordmark} alt="" />
               <span className="ph-title">Tu semana</span>
               <div className="ph-week">
                 {['L', 'M', 'M', 'J', 'V', 'S', 'D'].map((d, i) => (

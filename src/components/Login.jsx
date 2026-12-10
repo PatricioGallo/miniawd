@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import * as api from '@api'
 import { CatMark } from './Logo.jsx'
-import { GAMES } from '../games.js'
+import { GAMES } from '../games.jsx'
 import { go } from '../router.js'
 
 function GoogleLogo({ size = 20 }) {
@@ -54,6 +54,11 @@ export default function Login({ next = 'estadisticas' }) {
         <div className="login-head">
           <CatMark size={44} />
           <h1>{mode === 'login' ? 'Entrá a tu cuenta' : 'Creá tu cuenta'}</h1>
+          <div className="login-apps">
+            {GAMES.map((g) => (
+              <img key={g.id} className="app-icon" src={g.logo} alt={g.name} width={36} height={36} />
+            ))}
+          </div>
           <p className="muted">
             Es la misma cuenta de {GAMES.map((g) => g.name).join(', ').replace(/, ([^,]*)$/, ' y $1')}.
           </p>

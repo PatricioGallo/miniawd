@@ -1,5 +1,5 @@
 import { CatMark } from './Logo.jsx'
-import { GAMES, GYM_SOCIAL } from '../games.js'
+import { GAMES, GYM_SOCIAL } from '../games.jsx'
 
 export default function Footer() {
   return (
@@ -11,9 +11,9 @@ export default function Footer() {
         </div>
         <nav className="footer-links" aria-label="Juegos">
           {GAMES.map((g) => (
-            <a key={g.id} href={g.url} target="_blank" rel="noopener">{g.name}</a>
+            <a key={g.id} href={g.url} target="_blank" rel="noopener"><img className="app-icon" src={g.logo} alt="" width={18} height={18} />{g.name}</a>
           ))}
-          <a href={GYM_SOCIAL.url} target="_blank" rel="noopener">{GYM_SOCIAL.name}</a>
+          <a href={GYM_SOCIAL.url} target="_blank" rel="noopener"><img className="app-icon" src={GYM_SOCIAL.logo} alt="" width={18} height={18} />{GYM_SOCIAL.name}</a>
         </nav>
         <span className="muted small">© {new Date().getFullYear()} Minia Web Designs</span>
       </div>
