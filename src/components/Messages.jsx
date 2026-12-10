@@ -10,12 +10,14 @@ const SOURCES = {
   minia: 'Minia Web Designs',
   truco: 'El Trucazo',
   sudoku: 'Sudokazo',
+  sudokazo: 'Sudokazo', // así lo guarda el formulario de Sudokazo
   chinchon: 'Chinchón',
 }
+const GAME_ALIAS = { sudokazo: 'sudoku' }
 
 /** Ícono del sitio de donde vino el mensaje. */
 export function SourceIcon({ source, size = 28 }) {
-  const g = GAME_BY_ID[source]
+  const g = GAME_BY_ID[GAME_ALIAS[source] ?? source]
   if (g) return <AppIcon src={g.logo} name={g.name} size={size} />
   return (
     <span className="app-icon minia-icon" style={{ width: size, height: size }} aria-label="Minia Web Designs">

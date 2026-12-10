@@ -89,13 +89,21 @@ export async function deleteContact(source, id) {
   check(await sb.rpc('hub_contact_delete', { p_source: source, p_id: id }))
 }
 /** Avisa cuando llega o cambia un mensaje (solo les llega a los administradores). */
+// Cada llamada abre su propio canal: la campanita y la pestaña Mensajes escuchan a la vez,
+// y Supabase devuelve el mismo canal si el nombre se repite (y falla al sumarle cambios).
+let channelSeq = 0
 export function subscribeContacts(cb) {
-  const ch = sb
-    .channel('hub-contact')
-    .on('postgres_changes', { event: '*', schema: 'public', table: 'hub_contact' }, cb)
-    .on('postgres_changes', { event: '*', schema: 'public', table: 'truco_contact' }, cb)
-    .subscribe()
-  return () => sb.removeChannel(ch)
+  try {
+    const ch = sb
+      .channel(`hub-contact-${++channelSeq}-${Math.random().toString(36).slice(2, 8)}`)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'hub_contact' }, cb)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'truco_contact' }, cb)
+      .subscribe()
+    return () => sb.removeChannel(ch)
+  } catch (e) {
+    console.warn('Sin aviso en tiempo real de mensajes:', e)
+    return () => {}
+  }
 }
 
 // ---------- Notificaciones push (función "minia" de Supabase) ----------
