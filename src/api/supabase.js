@@ -1,5 +1,5 @@
 // Backend real: el mismo Supabase (y las mismas cuentas) que los tres juegos.
-import { createClient } from '@supabase/supabase-js'
+import { createClient, FunctionRegion } from '@supabase/supabase-js'
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../config.js'
 
 export const MOCK = false
@@ -125,3 +125,110 @@ export const pushUnsubscribe = (endpoint) => server('push_unsubscribe', { endpoi
 export const pushTest = () => server('push_test')
 export const pushBroadcast = (title, body, onlyMe = false) => server('push_broadcast', { title, body, onlyMe })
 export const pushCount = () => server('push_count')
+
+// ---------- Configuración de la cuenta ----------
+// Es la misma cuenta de los juegos: se guarda en las mismas tablas que usan El Trucazo y Sudokazo,
+// así que lo que cambies acá se ve también allá.
+export const TRUCO_DEFAULTS = { country: null, private_profile: false, notify_invites: true, notify_friends: true, notify_turn: true, notify_news: true, notify_signups: true }
+
+async function me() {
+  const { data } = await sb.auth.getUser()
+  if (!data.user) throw new Error('Iniciá sesión.')
+  return data.user
+}
+
+/** Todo lo que muestra la configuración: perfil, mail, cómo entra y la configuración del Truco. */
+export async function getAccount() {
+  const user = await me()
+  const [profile, email, truco] = await Promise.all([
+    sb.from('profiles').select('*').eq('id', user.id).single().then(check),
+    sb.from('account_emails').select('email, verified').eq('user_id', user.id).maybeSingle().then(check),
+    sb.from('truco_settings').select('*').eq('user_id', user.id).maybeSingle().then(check),
+  ])
+  const ids = user.identities ?? []
+  const google = ids.find((i) => i.provider === 'google')
+  return {
+    profile,
+    email: { email: email?.email ?? '', verified: Boolean(email?.verified) },
+    truco: { ...TRUCO_DEFAULTS, ...truco },
+    auth: { password: ids.some((i) => i.provider === 'email'), google: Boolean(google), googleEmail: google?.identity_data?.email ?? null },
+  }
+}
+
+const PROFILE_FIELDS = ['first_name', 'last_name', 'truco_bio', 'truco_links', 'sudoku_bio', 'sudoku_links', 'sudoku_private']
+/** Cambia campos de mi perfil (nombre, biografías y redes de cada juego, perfil privado del Sudokazo). */
+export async function updateProfile(patch) {
+  const user = await me()
+  const clean = Object.fromEntries(Object.entries(patch).filter(([k]) => PROFILE_FIELDS.includes(k)))
+  for (const k of ['first_name', 'last_name', 'truco_bio', 'sudoku_bio']) if (k in clean) clean[k] = String(clean[k] ?? '').trim() || null
+  if ((clean.first_name ?? '').length > 40 || (clean.last_name ?? '').length > 40) throw new Error('Nombre y apellido: hasta 40 caracteres cada uno.')
+  return check(await sb.from('profiles').update(clean).eq('id', user.id).select().single())
+}
+
+/** Configuración del Trucazo: nacionalidad, perfil privado y avisos. */
+export async function saveTrucoSettings(patch) {
+  const user = await me()
+  const row = check(await sb.from('truco_settings').upsert({ user_id: user.id, ...patch, updated_at: new Date().toISOString() }).select().single())
+  return { ...TRUCO_DEFAULTS, ...row }
+}
+
+/** Recorta al centro y achica la foto a 256x256 en JPEG antes de subirla (igual que los juegos). */
+async function resizeImage(file, size = 256) {
+  const bitmap = await createImageBitmap(file)
+  const side = Math.min(bitmap.width, bitmap.height)
+  const canvas = document.createElement('canvas')
+  canvas.width = canvas.height = size
+  canvas.getContext('2d').drawImage(bitmap, (bitmap.width - side) / 2, (bitmap.height - side) / 2, side, side, 0, 0, size, size)
+  bitmap.close?.()
+  return new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('No se pudo procesar la foto.'))), 'image/jpeg', 0.85))
+}
+export async function uploadAvatar(file) {
+  const user = await me()
+  const path = `${user.id}/avatar.jpg`
+  check(await sb.storage.from('avatars').upload(path, await resizeImage(file), { upsert: true, contentType: 'image/jpeg' }))
+  const url = `${sb.storage.from('avatars').getPublicUrl(path).data.publicUrl}?v=${Date.now()}`
+  return check(await sb.from('profiles').update({ avatar_url: url }).eq('id', user.id).select().single())
+}
+export async function removeAvatar() {
+  const user = await me()
+  return check(await sb.from('profiles').update({ avatar_url: null }).eq('id', user.id).select().single())
+}
+
+/** Suma Google a la cuenta, para entrar con cualquiera de los dos. Vuelve a la configuración. */
+export async function linkGoogle() {
+  sessionStorage.setItem('minia.afterLogin', 'configuracion')
+  check(await sb.auth.linkIdentity({ provider: 'google', options: { redirectTo: window.location.origin + window.location.pathname } }))
+}
+
+// La función "cuenta" de Supabase (la misma de los juegos) manda los códigos y cambia la contraseña
+async function account(op, payload = {}) {
+  const { data, error } = await sb.functions.invoke('cuenta', { body: { op, ...payload }, region: FunctionRegion.UsWest2 })
+  if (error) {
+    let msg = error.message
+    try {
+      msg = (await error.context.json()).error ?? msg
+    } catch {
+      /* sin detalle */
+    }
+    throw new Error(explain({ message: msg }))
+  }
+  return data
+}
+const cleanEmail = (e) => String(e ?? '').trim().toLowerCase()
+/** Manda un código para cargar o cambiar el mail de la cuenta. */
+export async function sendEmailCode(raw) {
+  const email = cleanEmail(raw)
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new Error('Ese mail no parece válido.')
+  await account('email_code', { email })
+  return email
+}
+/** Con el código, el mail queda guardado y confirmado. */
+export async function confirmEmail(email, code) {
+  await account('email_verify', { email: cleanEmail(email), code: String(code ?? '').trim() })
+  return { email: cleanEmail(email), verified: true }
+}
+/** Cambia la contraseña: el servidor comprueba la actual y avisa por mail si hay uno confirmado. */
+export async function changePassword(current, next) {
+  if ((next ?? '').length < 6) throw new Error('La contraseña nueva tiene que tener al menos 6 caracteres.')
+  await account('password_change', { current, next })
+}

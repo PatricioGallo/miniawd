@@ -31,6 +31,9 @@ export async function signOut() {
   emit()
 }
 
+// Perfil de ejemplo (la configuración lo cambia en memoria)
+let mockProfile = { first_name: 'Demo', last_name: 'Gato', avatar_url: null, truco_bio: 'Siempre con flor.', truco_links: { instagram: 'demo.gato' }, sudoku_bio: null, sudoku_links: {}, sudoku_private: false }
+
 const LEVELS = ['principiante', 'facil', 'medio', 'dificil']
 const GAMES = ['sudoku', 'truco', 'chinchon']
 
@@ -76,7 +79,7 @@ export async function myStats() {
     }
   const tLog = log.slice(-300)
   return {
-    profile: { username: user?.user_metadata?.username ?? 'demo', first_name: 'Demo', last_name: 'Gato', avatar_url: null, created_at: `${addDays(today, -200)}T12:00:00Z` },
+    profile: { ...mockProfile, username: user?.user_metadata?.username ?? 'demo', created_at: `${addDays(today, -200)}T12:00:00Z` },
     is_admin: true,
     totals: {
       games: sum(by_day, 'games'),
@@ -220,3 +223,57 @@ export const pushUnsubscribe = async () => ({ ok: true })
 export const pushTest = async () => ({ ok: true, configured: true, sent: 1 })
 export const pushBroadcast = async () => ({ ok: true, configured: true, sent: 3, total: 3 })
 export const pushCount = async () => ({ ok: true, count: 3 })
+
+// ---------- Configuración de la cuenta ----------
+export const TRUCO_DEFAULTS = { country: null, private_profile: false, notify_invites: true, notify_friends: true, notify_turn: true, notify_news: true, notify_signups: true }
+let mockEmail = { email: 'demo@mail.com', verified: true }
+let mockTruco = { ...TRUCO_DEFAULTS, country: 'AR' }
+const wait = (ms = 250) => new Promise((r) => setTimeout(r, ms))
+export async function getAccount() {
+  await wait()
+  return {
+    profile: { id: 'demo', username: user?.user_metadata?.username ?? 'demo', ...mockProfile },
+    email: { ...mockEmail },
+    truco: { ...mockTruco },
+    auth: { password: true, google: false, googleEmail: null },
+  }
+}
+export async function updateProfile(patch) {
+  await wait()
+  mockProfile = { ...mockProfile, ...patch }
+  emit()
+  return { id: 'demo', ...mockProfile }
+}
+export async function saveTrucoSettings(patch) {
+  await wait()
+  mockTruco = { ...mockTruco, ...patch }
+  return { ...mockTruco }
+}
+export async function uploadAvatar(file) {
+  mockProfile = { ...mockProfile, avatar_url: URL.createObjectURL(file) }
+  emit()
+  return { id: 'demo', ...mockProfile }
+}
+export async function removeAvatar() {
+  mockProfile = { ...mockProfile, avatar_url: null }
+  emit()
+  return { id: 'demo', ...mockProfile }
+}
+export async function linkGoogle() {
+  throw new Error('En el modo de prueba no se puede vincular Google.')
+}
+export async function sendEmailCode(raw) {
+  await wait()
+  return String(raw).trim().toLowerCase()
+}
+export async function confirmEmail(email, code) {
+  await wait()
+  if (code !== '123456') throw new Error('El código no es correcto (en el modo de prueba es 123456).')
+  mockEmail = { email, verified: true }
+  return { ...mockEmail }
+}
+export async function changePassword(current, next) {
+  await wait()
+  if (current !== 'demo123') throw new Error('La contraseña actual no es correcta (en el modo de prueba es demo123).')
+  if (next.length < 6) throw new Error('La contraseña nueva tiene que tener al menos 6 caracteres.')
+}

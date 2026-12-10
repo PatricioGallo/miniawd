@@ -52,5 +52,5 @@ export function useInstall() {
       notify()
     } else if (ios) setHint(true)
   }
-  return { available, install, hint, closeHint: () => setHint(false) }
+  return { available, install, hint, closeHint: () => setHint(false), standalone, ios }
 }

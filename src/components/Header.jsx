@@ -20,8 +20,8 @@ export default function Header({ route, user, stats, isAdmin }) {
 
   const profile = stats?.profile
   const name = profile?.first_name || profile?.username || user?.user_metadata?.username || 'Mi cuenta'
-  const link = (to, label) => (
-    <a href={`#/${to}`} className={`nav-link ${route === to ? 'active' : ''}`} aria-current={route === to ? 'page' : undefined}>
+  const link = (to, label, extra = '') => (
+    <a href={`#/${to}`} className={`nav-link ${extra} ${route === to ? 'active' : ''}`} aria-current={route === to ? 'page' : undefined}>
       {label}
     </a>
   )
@@ -29,16 +29,21 @@ export default function Header({ route, user, stats, isAdmin }) {
   return (
     <header className="site-header">
       <div className="header-inner">
-        <a href="#/" className="brand" aria-label="Minia Web Designs, inicio">
+        <a href={user ? '#/estadisticas' : '#/'} className="brand" aria-label={user ? 'Minia Web Designs, mis estadísticas' : 'Minia Web Designs, inicio'}>
           <Logo />
         </a>
         <nav className="nav">
-          {link('', 'Inicio')}
-          <button className="nav-link" onClick={() => scrollToSection('juegos')}>Juegos</button>
-          <button className="nav-link" onClick={() => scrollToSection('estudio')}>Estudio</button>
-          <button className="nav-link" onClick={() => scrollToSection('gym')}>Gym Social</button>
+          {!user && (
+            <>
+              {link('', 'Inicio')}
+              <button className="nav-link" onClick={() => scrollToSection('juegos')}>Juegos</button>
+              <button className="nav-link" onClick={() => scrollToSection('estudio')}>Estudio</button>
+              <button className="nav-link" onClick={() => scrollToSection('gym')}>Gym Social</button>
+            </>
+          )}
           {link('contacto', 'Contacto')}
           {user && link('estadisticas', 'Mis estadísticas')}
+          {user && link('configuracion', 'Configuración')}
           {isAdmin && link('admin', 'Administración')}
         </nav>
         <div className="header-user">
@@ -64,8 +69,9 @@ export default function Header({ route, user, stats, isAdmin }) {
                     {profile?.username && <span className="muted small">@{profile.username}</span>}
                   </div>
                   <button role="menuitem" onClick={() => { setOpen(false); go('estadisticas') }}>Mis estadísticas</button>
+                  <button role="menuitem" onClick={() => { setOpen(false); go('configuracion') }}>Configuración</button>
                   {isAdmin && <button role="menuitem" onClick={() => { setOpen(false); go('admin') }}>Administración</button>}
-                  <button role="menuitem" onClick={() => { setOpen(false); api.signOut(); go('') }}>Cerrar sesión</button>
+                  <button role="menuitem" onClick={async () => { setOpen(false); await api.signOut(); go('') }}>Cerrar sesión</button>
                 </div>
               )}
             </div>

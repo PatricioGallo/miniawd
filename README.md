@@ -72,6 +72,16 @@ En `src/games.jsx`: `GYM_SOCIAL` (link a gymsocial.com.ar, logo y frase).
 
 La base de datos se arma con `supabase/hub_contact.sql`.
 
+## Sesión y configuración
+
+- Con la sesión iniciada no se muestra el inicio: la página abre siempre en **Mis estadísticas**.
+- **Configuración** (`#/configuracion`, en el menú y en el menú de la foto) junta todo lo que se puede cambiar de la cuenta, en `src/components/Settings.jsx`. Usa las mismas tablas que los juegos, así que los cambios se ven también allá:
+  - **Cuenta:** nombre, apellido y foto (`profiles` y el bucket `avatars`); mail confirmado con código; vincular Google; contraseña; cerrar sesión. El mail y la contraseña pasan por la Edge Function `cuenta` de los juegos.
+  - **Perfil en los juegos:** para El Trucazo, nacionalidad, perfil privado y biografía con redes (`truco_settings`, `truco_bio`, `truco_links`). Para Sudokazo, perfil privado y biografía con redes (`sudoku_private`, `sudoku_bio`, `sudoku_links`).
+  - **Notificaciones:** los avisos de Minia en este dispositivo y qué avisos manda El Trucazo (`truco_settings.notify_*`).
+  - **App** (instalar) y **Ayuda** (contacto y legales).
+- La música y las voces del Truco no están, porque se guardan en cada celular dentro de la app del Truco.
+
 ## Legales
 
 `#/terminos` (términos y condiciones) y `#/privacidad` (política de privacidad), en `src/components/Legal.jsx`. Los enlaces están en el pie de página y debajo del formulario de contacto. Si cambiás el texto, actualizá `UPDATED`.
