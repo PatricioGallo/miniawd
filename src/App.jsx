@@ -8,6 +8,7 @@ import Admin from './components/Admin.jsx'
 import Footer from './components/Footer.jsx'
 import Loading from './components/Loading.jsx'
 import Legal from './components/Legal.jsx'
+import ContactPage from './components/ContactPage.jsx'
 import { go, readRoute } from './router.js'
 
 
@@ -74,6 +75,7 @@ export default function App() {
           </div>
         </div>
       )
+  else if (route === 'contacto') page = <ContactPage user={user} profile={stats?.profile} />
   else if (route === 'terminos' || route === 'privacidad') page = <Legal doc={route} />
   else page = <Home user={user} stats={stats} />
 

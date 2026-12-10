@@ -1,6 +1,5 @@
 import { useRef } from 'react'
 import { GAMES, GYM_SOCIAL, AppIcon } from '../games.jsx'
-import Contact from './Contact.jsx'
 import { CatMark } from './Logo.jsx'
 import { hours, num } from '../format.js'
 import { go } from '../router.js'
@@ -86,7 +85,7 @@ export default function Home({ user, stats }) {
           {user ? (
             <button className="link chev" onClick={() => go('estadisticas')}>Mis estadísticas</button>
           ) : (
-            <button className="link chev" onClick={() => scrollToSection('contacto')}>Quiero mi proyecto</button>
+            <button className="link chev" onClick={() => go('contacto')}>Quiero mi proyecto</button>
           )}
         </div>
         <span className="scroll-cue" aria-hidden="true" />
@@ -342,15 +341,13 @@ export default function Home({ user, stats }) {
             Juegos, apps, redes sociales o lo que se te ocurra. Contanos tu idea y la convertimos en algo que la gente
             quiera usar todos los días.
           </p>
+          <div className="hero-actions">
+            <button className="btn primary big" onClick={() => go('contacto')}>Contanos tu idea</button>
+            {!user && (
+              <button className="link chev" onClick={() => go('entrar')}>Crear mi cuenta de jugador</button>
+            )}
+          </div>
         </div>
-        <div className="reveal">
-          <Contact profile={stats?.profile} />
-        </div>
-        {!user && (
-          <p className="center" style={{ marginTop: 22 }}>
-            <button className="link chev" onClick={() => go('entrar')}>Crear mi cuenta de jugador</button>
-          </p>
-        )}
       </section>
     </div>
   )

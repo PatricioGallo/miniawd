@@ -562,3 +562,4 @@ h2.with-icon { display: inline-flex; align-items: center; gap: 10px; }
 .legal-intro { font-size: 1.1rem; margin-top: 20px; }
 .contact-legal { margin: 4px 0 0; text-align: center; }
 .contact-legal a { color: var(--accent); }
+.contact-page .contact-hero { padding-top: clamp(48px, 8vw, 96px); }

@@ -16,6 +16,7 @@ export default function Footer() {
           <a href={GYM_SOCIAL.url} target="_blank" rel="noopener"><img className="app-icon" src={GYM_SOCIAL.logo} alt="" width={18} height={18} />{GYM_SOCIAL.name}</a>
         </nav>
         <nav className="footer-links footer-legal" aria-label="Legales">
+          <a href="#/contacto">Contacto</a>
           <a href="#/terminos">Términos y condiciones</a>
           <a href="#/privacidad">Privacidad</a>
         </nav>

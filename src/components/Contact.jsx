@@ -1,7 +1,7 @@
 // Formulario de contacto del inicio: nombre, apellido, mail y mensaje.
 // Se guarda en la base (con o sin cuenta) y lo leen los administradores en Administración → Mensajes;
 // además les llega una notificación.
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import * as api from '@api'
 
 const MAX = 2000
@@ -17,6 +17,16 @@ export default function Contact({ profile }) {
   const [error, setError] = useState('')
   const [sent, setSent] = useState(false)
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }))
+
+  // Si el perfil llega después (entrando directo a #/contacto), completa lo que siga vacío
+  useEffect(() => {
+    if (!profile) return
+    setForm((f) => ({
+      ...f,
+      firstName: f.firstName || profile.first_name || '',
+      lastName: f.lastName || profile.last_name || '',
+    }))
+  }, [profile?.first_name, profile?.last_name])
 
   const submit = async (e) => {
     e.preventDefault()

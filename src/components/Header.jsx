@@ -37,6 +37,7 @@ export default function Header({ route, user, stats, isAdmin }) {
           <button className="nav-link" onClick={() => scrollToSection('juegos')}>Juegos</button>
           <button className="nav-link" onClick={() => scrollToSection('estudio')}>Estudio</button>
           <button className="nav-link" onClick={() => scrollToSection('gym')}>Gym Social</button>
+          {link('contacto', 'Contacto')}
           {user && link('estadisticas', 'Mis estadísticas')}
           {isAdmin && link('admin', 'Administración')}
         </nav>

@@ -1,15 +1,10 @@
-import { go } from '../router.js'
 import { GAMES, GYM_SOCIAL } from '../games.jsx'
 
 // Páginas legales: #/terminos y #/privacidad.
 // Si cambiás algo importante, actualizá UPDATED.
 const UPDATED = '10 de diciembre de 2026'
 
-const contactLink = (text = 'formulario de contacto') => (
-  <a href="#/" onClick={(e) => { e.preventDefault(); go(''); setTimeout(() => document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth' }), 80) }}>
-    {text}
-  </a>
-)
+const contactLink = (text = 'formulario de contacto') => <a href="#/contacto">{text}</a>
 
 const DOCS = {
   terminos: {
