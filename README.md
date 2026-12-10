@@ -54,7 +54,7 @@ La página se puede instalar como app (Android, iPhone, Windows, Mac):
 
 - `public/manifest.webmanifest`: nombre, colores, íconos y accesos directos.
 - `public/sw.js`: guarda la página para abrirla sin conexión. Los datos de Supabase nunca se guardan.
-- `public/icons/`: íconos (el gato de neón). Al cambiar el logo, regeneralos en 192, 512, maskable y 180 (iPhone).
+- `public/icons/`: íconos (el gato de perfil). Al cambiar el logo, regeneralos en 192, 512, maskable y 180 (iPhone).
 - El botón **Instalar app** aparece en el encabezado cuando el navegador lo permite. En iPhone muestra cómo hacerlo desde Safari.
 
 Si cambiás `sw.js`, subí el número de `CACHE` (`minia-v1` → `minia-v2`) para que los usuarios reciban la versión nueva.

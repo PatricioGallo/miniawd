@@ -1,19 +1,9 @@
-/** Silueta de gato sentado (logo de Minia Web Designs). Toma el color del texto. */
-export function CatMark({ size = 28, title = 'Minia Web Designs' }) {
+/** Silueta de gato sentado de perfil (logo de Minia Web Designs). Toma el color del texto. */
+export function CatMark({ size = 26, title = 'Minia Web Designs' }) {
   return (
     <svg viewBox="0 0 64 64" width={size} height={size} role="img" aria-label={title} fill="currentColor">
-      {/* cabeza con orejas */}
-      <path d="M20.5 9.5 L22 2.5 L28.2 8.4 C30.7 7.9 33.3 7.9 35.8 8.4 L42 2.5 L43.5 9.5 C46.3 12.2 47.6 15.6 47.2 19.3 C46.5 25.6 40 29.8 32 29.8 C24 29.8 17.5 25.6 16.8 19.3 C16.4 15.6 17.7 12.2 20.5 9.5 Z" />
-      {/* cuerpo */}
-      <path d="M23.5 27 C17.5 33.5 14.5 42.5 15.6 50.5 C16.2 55 18.6 58.6 22.5 60.2 L41.5 60.2 C45.4 58.6 47.8 55 48.4 50.5 C49.5 42.5 46.5 33.5 40.5 27 C37.8 28.6 34.9 29.4 32 29.4 C29.1 29.4 26.2 28.6 23.5 27 Z" />
-      {/* cola */}
-      <path
-        d="M44 58.5 C52 60 58.5 55.5 58.5 48.5 C58.5 43 54.5 40.5 51.5 42.5"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="4.2"
-        strokeLinecap="round"
-      />
+      <path d="M15.6 8.8 L17.2 2.6 L20.6 6.6 C21.6 6.3 22.6 6.3 23.5 6.5 L25.6 2.4 L26.6 9.2 C27.4 11.4 27.6 14 27.2 16.6 C27.4 18.6 28.4 20.4 30.2 22 C37.6 27 44.4 34.2 46 43.4 C46.8 48.6 45.4 53.6 42.6 57 L28.4 57 C27.9 54.6 27.4 52.2 26.2 50.6 C25 52.2 24.6 54.6 24.2 57 L15.2 57 C15.6 50.4 15 43.6 14.6 37.6 C13.6 31.6 14.2 27.4 16.4 23.8 C15.4 22.4 15.4 21 15.2 20.2 C13.2 19.6 12.4 19.2 12 18.4 L10.6 16.6 C10.2 15.8 10.6 15 11.4 14.6 C11.8 12.6 13.2 10.4 15.6 8.8 Z" />
+      <path d="M41.4 56.4 C49.6 57.4 54.4 52.8 54.2 45.6 C54 40.2 50.8 37 52.4 32 C53.2 29.6 55.4 28.4 57.6 29.4" fill="none" stroke="currentColor" strokeWidth="3.8" strokeLinecap="round" />
     </svg>
   )
 }

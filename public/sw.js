@@ -2,7 +2,7 @@
 // - Páginas: primero la red (para ver siempre la última versión); si no hay red, la copia guardada.
 // - Archivos propios (JS, CSS, íconos) y fuentes: la copia guardada, y se actualiza en segundo plano.
 // - Supabase (datos y login) nunca se guarda: siempre va a la red.
-const CACHE = 'minia-v1'
+const CACHE = 'minia-v2'
 const SHELL = ['./', './index.html', './manifest.webmanifest', './favicon.svg', './icons/icon-192.png', './icons/icon-512.png']
 
 self.addEventListener('install', (e) => {
