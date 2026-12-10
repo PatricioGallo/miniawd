@@ -71,3 +71,7 @@ En `src/games.jsx`: `GYM_SOCIAL` (link a gymsocial.com.ar, logo y frase).
 - **Avisos push**: los manda la Edge Function `supabase/functions/minia` (desplegada con `verify_jwt` apagado). Usa las mismas claves VAPID que El Trucazo: la pública está en `src/config.js` y la privada en el secreto `VAPID_PRIVATE_KEY`. Cuando entra un mensaje nuevo, la base de datos llama a la función y se avisa a los administradores.
 
 La base de datos se arma con `supabase/hub_contact.sql`.
+
+## Legales
+
+`#/terminos` (términos y condiciones) y `#/privacidad` (política de privacidad), en `src/components/Legal.jsx`. Los enlaces están en el pie de página y debajo del formulario de contacto. Si cambiás el texto, actualizá `UPDATED`.

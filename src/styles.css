@@ -546,3 +546,19 @@ h2.with-icon { display: inline-flex; align-items: center; gap: 10px; }
   .contact-card { padding: 22px 18px; }
   .msg-date { margin-left: 0; }
 }
+
+/* ---------- legales ---------- */
+.legal { max-width: 760px; }
+.legal-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.legal-tabs a { padding: 7px 16px; border-radius: 999px; background: var(--surface); color: var(--text-2); text-decoration: none; font-size: 0.9rem; font-weight: 500; }
+.legal-tabs a:hover { color: var(--text); }
+.legal-tabs a.active { background: var(--text); color: #000; }
+.legal-doc h1 { font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -0.03em; margin: 8px 0 4px; }
+.legal-doc h2 { font-size: 1.2rem; letter-spacing: -0.01em; margin: 32px 0 8px; }
+.legal-doc p, .legal-doc li { color: var(--text-2); line-height: 1.6; }
+.legal-doc b { color: var(--text); font-weight: 600; }
+.legal-doc ul { padding-left: 20px; margin: 8px 0; display: flex; flex-direction: column; gap: 6px; }
+.legal-doc a { color: var(--accent); }
+.legal-intro { font-size: 1.1rem; margin-top: 20px; }
+.contact-legal { margin: 4px 0 0; text-align: center; }
+.contact-legal a { color: var(--accent); }

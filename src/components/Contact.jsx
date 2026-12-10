@@ -77,6 +77,10 @@ export default function Contact({ profile }) {
         <button className="btn primary big" disabled={busy}>{busy ? 'Mandando…' : 'Mandar mensaje'}</button>
       </div>
       {error && <p className="error" role="alert">{error}</p>}
+      <p className="muted small contact-legal">
+        Usamos tus datos solo para responderte. Mirá la <a href="#/privacidad">política de privacidad</a> y
+        los <a href="#/terminos">términos y condiciones</a>.
+      </p>
     </form>
   )
 }

@@ -7,6 +7,7 @@ import MyStats from './components/MyStats.jsx'
 import Admin from './components/Admin.jsx'
 import Footer from './components/Footer.jsx'
 import Loading from './components/Loading.jsx'
+import Legal from './components/Legal.jsx'
 import { go, readRoute } from './router.js'
 
 
@@ -73,6 +74,7 @@ export default function App() {
           </div>
         </div>
       )
+  else if (route === 'terminos' || route === 'privacidad') page = <Legal doc={route} />
   else page = <Home user={user} stats={stats} />
 
   return (
