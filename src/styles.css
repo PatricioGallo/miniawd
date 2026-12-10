@@ -335,7 +335,10 @@ h2.with-icon { display: inline-flex; align-items: center; gap: 10px; }
 .form label { display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem; font-weight: 500; color: var(--text-2); }
 .form input { font: inherit; font-size: 1rem; padding: 12px 14px; border-radius: 12px; border: 1px solid #424245; background: #1d1d1f; color: var(--text); transition: border-color 0.2s, box-shadow 0.2s; }
 .form input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(41, 151, 255, 0.25); }
-.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+/* minmax(0, 1fr) y min-width: 0: en iPhone los inputs tienen un ancho mínimo propio y si no se salen de la tarjeta */
+.row2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.row2 label { min-width: 0; }
+.form input { width: 100%; min-width: 0; box-sizing: border-box; }
 
 /* ---------- estadísticas ---------- */
 .profile-head { display: flex; align-items: center; gap: 18px; }
