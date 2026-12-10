@@ -45,9 +45,6 @@ export const GYM_SOCIAL = {
   tagline: 'Tu gymbro digital: rutinas, pesos y progreso, todo en un mismo lugar.',
 }
 
-// Dónde te escriben los clientes. Cambialo por tu mail o WhatsApp cuando quieras.
-export const CONTACT_URL = 'https://github.com/PatricioGallo'
-
 /** Ícono real de cada producto (el mismo que usa su app). */
 export function AppIcon({ src, name, size = 28, className = '' }) {
   return <img className={`app-icon ${className}`} src={src} alt={name} width={size} height={size} loading="lazy" decoding="async" />

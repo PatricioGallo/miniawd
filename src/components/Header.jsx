@@ -5,6 +5,7 @@ import Avatar from './Avatar.jsx'
 import { go } from '../router.js'
 import { scrollToSection } from '../fx.jsx'
 import { useInstall } from '../install.js'
+import Notifications from './Notifications.jsx'
 
 export default function Header({ route, user, stats, isAdmin }) {
   const [open, setOpen] = useState(false)
@@ -48,6 +49,7 @@ export default function Header({ route, user, stats, isAdmin }) {
               <span>Instalar app</span>
             </button>
           )}
+          {user && <Notifications isAdmin={isAdmin} />}
           {user ? (
             <div className="user-menu" ref={menuRef}>
               <button className="user-btn" onClick={() => setOpen((v) => !v)} aria-expanded={open}>

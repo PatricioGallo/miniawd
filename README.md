@@ -59,6 +59,15 @@ La página se puede instalar como app (Android, iPhone, Windows, Mac):
 
 Si cambiás `sw.js`, subí el número de `CACHE` (`minia-v1` → `minia-v2`) para que los usuarios reciban la versión nueva.
 
-## Contacto y Gym Social
+## Gym Social
 
-En `src/games.js`: `GYM_SOCIAL` (link a gymsocial.com.ar) y `CONTACT_URL` (el botón "Hablemos"; ahora apunta al GitHub, cambialo por tu mail o WhatsApp).
+En `src/games.jsx`: `GYM_SOCIAL` (link a gymsocial.com.ar, logo y frase).
+
+## Contacto y notificaciones
+
+- **Formulario** (al final del inicio): guarda el mensaje en `hub_contact` con la función `hub_send_contact`. Pueden usarlo personas sin cuenta, con un límite de 3 mensajes por hora por mail y 60 por hora en total.
+- **Administración → Mensajes**: muestra los mensajes de Minia y también los del contacto de El Trucazo (`truco_contact`). Desde ahí podés responder por mail, marcar como resuelto o borrar. También podés mandar un aviso push a todos los dispositivos.
+- **Campanita** (en el encabezado, con la sesión iniciada): los administradores ven los mensajes sin resolver al instante. Cualquier usuario puede activar los avisos en su dispositivo. En iPhone hace falta instalar la app primero.
+- **Avisos push**: los manda la Edge Function `supabase/functions/minia` (desplegada con `verify_jwt` apagado). Usa las mismas claves VAPID que El Trucazo: la pública está en `src/config.js` y la privada en el secreto `VAPID_PRIVATE_KEY`. Cuando entra un mensaje nuevo, la base de datos llama a la función y se avisa a los administradores.
+
+La base de datos se arma con `supabase/hub_contact.sql`.

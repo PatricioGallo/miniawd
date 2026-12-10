@@ -1,5 +1,6 @@
 import { useRef } from 'react'
-import { GAMES, GYM_SOCIAL, CONTACT_URL, AppIcon } from '../games.jsx'
+import { GAMES, GYM_SOCIAL, AppIcon } from '../games.jsx'
+import Contact from './Contact.jsx'
 import { CatMark } from './Logo.jsx'
 import { hours, num } from '../format.js'
 import { go } from '../router.js'
@@ -337,15 +338,19 @@ export default function Home({ user, stats }) {
             <br />
             <span className="grad">La hacemos jugable.</span>
           </h2>
-          <p className="l-lead" style={{ margin: '0 auto 30px', textAlign: 'center' }}>
+          <p className="l-lead" style={{ margin: '0 auto 36px', textAlign: 'center' }}>
             Juegos, apps, redes sociales o lo que se te ocurra. Contanos tu idea y la convertimos en algo que la gente
             quiera usar todos los días.
           </p>
-          <div className="hero-actions" style={{ marginTop: 0 }}>
-            <a className="btn primary big" href={CONTACT_URL} target="_blank" rel="noopener">Hablemos</a>
-            {!user && <button className="link chev" onClick={() => go('entrar')}>Crear mi cuenta de jugador</button>}
-          </div>
         </div>
+        <div className="reveal">
+          <Contact profile={stats?.profile} />
+        </div>
+        {!user && (
+          <p className="center" style={{ marginTop: 22 }}>
+            <button className="link chev" onClick={() => go('entrar')}>Crear mi cuenta de jugador</button>
+          </p>
+        )}
       </section>
     </div>
   )

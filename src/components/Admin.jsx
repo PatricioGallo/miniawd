@@ -8,6 +8,7 @@ import {
 } from '../charts/Charts.jsx'
 import Avatar from './Avatar.jsx'
 import Loading from './Loading.jsx'
+import Messages from './Messages.jsx'
 import { readSub } from '../router.js'
 
 const PERIODS = [
@@ -22,6 +23,7 @@ const TABS = [
   { id: 'truco', label: 'El Trucazo' },
   { id: 'chinchon', label: 'Chinchón' },
   { id: 'usuarios', label: 'Usuarios' },
+  { id: 'mensajes', label: 'Mensajes' },
 ]
 const SERIES = GAMES.map((g) => ({ id: g.id, label: g.short, color: g.color }))
 const hoursFmt = (s) => `${compact(s / 3600)} h`
@@ -34,6 +36,12 @@ export default function Admin() {
     setTabState(id)
     window.history.replaceState(null, '', `#/admin/${id}`)
   }
+  // Si se llega desde un aviso (#/admin/mensajes) con la página ya abierta
+  useEffect(() => {
+    const onHash = () => TABS.some((t) => t.id === readSub()) && setTabState(readSub())
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
   const [data, setData] = useState(null)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
@@ -77,7 +85,9 @@ export default function Admin() {
         ))}
       </nav>
 
-      {error ? (
+      {tab === 'mensajes' ? (
+        <Messages />
+      ) : error ? (
         <div className="card empty-card">
           <p className="error">{error}</p>
           <button className="btn" onClick={load}>Reintentar</button>

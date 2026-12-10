@@ -185,3 +185,38 @@ export async function adminStats(days = 30) {
     recent_users: names.map((n, i) => ({ username: n, first_name: n, avatar_url: null, created_at: `${addDays(today, -i)}T15:00:00Z`, google: i % 2 === 0, games: GAMES.filter(() => rnd() < 0.5), last_active: rnd() < 0.7 ? addDays(today, -ri(0, i)) : null })),
   }
 }
+
+// ---------- Contacto y avisos (en memoria) ----------
+const now = Date.now()
+let contacts = [
+  { source: 'minia', id: 3, first_name: 'Lucía', last_name: 'Pérez', email: 'lucia@example.com', message: 'Hola! Tengo un club de truco y me gustaría una página con torneos y ranking propio. ¿Hacen algo así?', status: 'nuevo', created_at: new Date(now - 36e5).toISOString(), username: null },
+  { source: 'truco', id: 7, first_name: 'Martín', last_name: 'Gómez', email: 'martin@example.com', message: 'No me deja entrar a una mesa de 4, se queda cargando.', status: 'nuevo', created_at: new Date(now - 5 * 36e5).toISOString(), username: 'martin.g' },
+  { source: 'minia', id: 2, first_name: 'Sofía', last_name: 'López', email: 'sofi@example.com', message: 'Me encantó el Sudokazo, ¿van a sacar modo de a dos?', status: 'resuelto', created_at: new Date(now - 50 * 36e5).toISOString(), username: 'sofi' },
+]
+const contactListeners = new Set()
+const contactsChanged = () => contactListeners.forEach((cb) => cb())
+export async function sendContact({ firstName, lastName, email, message }) {
+  if (!firstName?.trim() || !lastName?.trim()) throw new Error('Escribí tu nombre y tu apellido.')
+  if (!/\S+@\S+\.\S+/.test(email ?? '')) throw new Error('Ese mail no parece válido.')
+  if ((message ?? '').trim().length < 5) throw new Error('Escribí tu mensaje.')
+  contacts = [{ source: 'minia', id: Date.now(), first_name: firstName.trim(), last_name: lastName.trim(), email: email.trim(), message: message.trim(), status: 'nuevo', created_at: new Date().toISOString(), username: user?.user_metadata?.username ?? null }, ...contacts]
+  contactsChanged()
+}
+export const listContacts = async () => contacts.map((c) => ({ ...c }))
+export async function setContactStatus(source, id, status) {
+  contacts = contacts.map((c) => (c.source === source && c.id === id ? { ...c, status } : c))
+  contactsChanged()
+}
+export async function deleteContact(source, id) {
+  contacts = contacts.filter((c) => !(c.source === source && c.id === id))
+  contactsChanged()
+}
+export function subscribeContacts(cb) {
+  contactListeners.add(cb)
+  return () => contactListeners.delete(cb)
+}
+export const pushSubscribe = async () => ({ ok: true })
+export const pushUnsubscribe = async () => ({ ok: true })
+export const pushTest = async () => ({ ok: true, configured: true, sent: 1 })
+export const pushBroadcast = async () => ({ ok: true, configured: true, sent: 3, total: 3 })
+export const pushCount = async () => ({ ok: true, count: 3 })
